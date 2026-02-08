@@ -1,0 +1,149 @@
+{
+  "name": "Stripe Subscription",
+  "doctype": "DocType",
+  "module": "Stripe Subscription Sync",
+  "issingle": 0,
+  "istable": 0,
+  "custom": 0,
+  "editable_grid": 0,
+  "quick_entry": 0,
+  "track_changes": 1,
+  "engine": "InnoDB",
+  "naming_rule": "Expression",
+  "autoname": "STRIPE-SUB-.#####",
+  "fields": [
+    {
+      "fieldname": "stripe_subscription_id",
+      "fieldtype": "Data",
+      "label": "Stripe Subscription ID",
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "reqd": 1,
+      "unique": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "stripe_customer",
+      "fieldtype": "Link",
+      "label": "Stripe Customer",
+      "options": "Stripe Customer",
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "column_break_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "label": "Status",
+      "options": "\nActive\nTrialing\nPast Due\nUnpaid\nCanceled\nIncomplete\nExpired\nPaused\nUnknown",
+      "default": "Active",
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "section_plan",
+      "fieldtype": "Section Break",
+      "label": "Plan Details"
+    },
+    {
+      "fieldname": "plan_name",
+      "fieldtype": "Data",
+      "label": "Plan Name",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "amount",
+      "fieldtype": "Currency",
+      "label": "Amount",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "currency",
+      "fieldtype": "Link",
+      "label": "Currency",
+      "options": "Currency",
+      "default": "USD"
+    },
+    {
+      "fieldname": "column_break_2",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "billing_interval",
+      "fieldtype": "Select",
+      "label": "Billing Interval",
+      "options": "\nday\nweek\nmonth\nyear",
+      "default": "month"
+    },
+    {
+      "fieldname": "quantity",
+      "fieldtype": "Int",
+      "label": "Quantity",
+      "default": "1"
+    },
+    {
+      "fieldname": "section_period",
+      "fieldtype": "Section Break",
+      "label": "Current Period"
+    },
+    {
+      "fieldname": "current_period_start",
+      "fieldtype": "Datetime",
+      "label": "Period Start",
+      "read_only": 1
+    },
+    {
+      "fieldname": "current_period_end",
+      "fieldtype": "Datetime",
+      "label": "Period End",
+      "read_only": 1
+    },
+    {
+      "fieldname": "column_break_3",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "trial_end",
+      "fieldtype": "Datetime",
+      "label": "Trial End",
+      "read_only": 1
+    },
+    {
+      "fieldname": "canceled_at",
+      "fieldtype": "Datetime",
+      "label": "Canceled At",
+      "read_only": 1
+    },
+    {
+      "fieldname": "section_raw",
+      "fieldtype": "Section Break",
+      "label": "Raw Data",
+      "collapsible": 1
+    },
+    {
+      "fieldname": "raw_data",
+      "fieldtype": "Code",
+      "label": "Raw Stripe Data",
+      "options": "JSON",
+      "read_only": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "Accounts Manager",
+      "read": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}

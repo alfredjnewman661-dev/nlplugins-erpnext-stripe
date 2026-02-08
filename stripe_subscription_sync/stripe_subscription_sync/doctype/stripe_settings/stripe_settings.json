@@ -1,0 +1,177 @@
+{
+  "name": "Stripe Settings",
+  "doctype": "DocType",
+  "module": "Stripe Subscription Sync",
+  "issingle": 1,
+  "istable": 0,
+  "custom": 0,
+  "editable_grid": 0,
+  "quick_entry": 0,
+  "track_changes": 0,
+  "engine": "InnoDB",
+  "fields": [
+    {
+      "fieldname": "enabled",
+      "fieldtype": "Check",
+      "label": "Enabled",
+      "default": "0",
+      "description": "Enable Stripe integration"
+    },
+    {
+      "fieldname": "section_api",
+      "fieldtype": "Section Break",
+      "label": "API Configuration"
+    },
+    {
+      "fieldname": "api_key",
+      "fieldtype": "Password",
+      "label": "Stripe API Key",
+      "description": "Your Stripe secret key (sk_live_xxx or sk_test_xxx)",
+      "reqd": 0
+    },
+    {
+      "fieldname": "publishable_key",
+      "fieldtype": "Data",
+      "label": "Stripe Publishable Key",
+      "description": "Your Stripe publishable key (pk_live_xxx or pk_test_xxx)"
+    },
+    {
+      "fieldname": "column_break_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "webhook_secret",
+      "fieldtype": "Password",
+      "label": "Webhook Secret",
+      "description": "Webhook signing secret from Stripe Dashboard (whsec_xxx)"
+    },
+    {
+      "fieldname": "test_mode",
+      "fieldtype": "Check",
+      "label": "Test Mode",
+      "default": "1",
+      "description": "Using test API keys"
+    },
+    {
+      "fieldname": "section_sync",
+      "fieldtype": "Section Break",
+      "label": "Sync Settings"
+    },
+    {
+      "fieldname": "auto_sync",
+      "fieldtype": "Check",
+      "label": "Auto Sync",
+      "default": "0",
+      "description": "Automatically sync customers and subscriptions hourly"
+    },
+    {
+      "fieldname": "sync_customers_to_stripe",
+      "fieldtype": "Check",
+      "label": "Sync Customers to Stripe",
+      "default": "0",
+      "description": "Create Stripe customers when ERPNext customers are created"
+    },
+    {
+      "fieldname": "column_break_2",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "auto_submit_invoices",
+      "fieldtype": "Check",
+      "label": "Auto Submit Invoices",
+      "default": "0",
+      "description": "Automatically submit Sales Invoices created from Stripe"
+    },
+    {
+      "fieldname": "log_retention_days",
+      "fieldtype": "Int",
+      "label": "Log Retention Days",
+      "default": "30",
+      "description": "Days to keep sync logs (0 = forever)"
+    },
+    {
+      "fieldname": "section_defaults",
+      "fieldtype": "Section Break",
+      "label": "Default Values"
+    },
+    {
+      "fieldname": "company",
+      "fieldtype": "Link",
+      "label": "Company",
+      "options": "Company",
+      "description": "Default company for invoice creation"
+    },
+    {
+      "fieldname": "default_customer_group",
+      "fieldtype": "Link",
+      "label": "Default Customer Group",
+      "options": "Customer Group",
+      "default": "Individual"
+    },
+    {
+      "fieldname": "default_territory",
+      "fieldtype": "Link",
+      "label": "Default Territory",
+      "options": "Territory",
+      "default": "All Territories"
+    },
+    {
+      "fieldname": "column_break_3",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "default_item",
+      "fieldtype": "Link",
+      "label": "Default Item",
+      "options": "Item",
+      "description": "Default item for subscription line items"
+    },
+    {
+      "fieldname": "default_tax_template",
+      "fieldtype": "Link",
+      "label": "Default Tax Template",
+      "options": "Sales Taxes and Charges Template"
+    },
+    {
+      "fieldname": "section_notifications",
+      "fieldtype": "Section Break",
+      "label": "Notifications"
+    },
+    {
+      "fieldname": "notify_on_payment_failure",
+      "fieldtype": "Check",
+      "label": "Notify on Payment Failure",
+      "default": "0"
+    },
+    {
+      "fieldname": "notification_email",
+      "fieldtype": "Data",
+      "label": "Notification Email",
+      "options": "Email",
+      "depends_on": "eval:doc.notify_on_payment_failure"
+    },
+    {
+      "fieldname": "section_actions",
+      "fieldtype": "Section Break",
+      "label": "Manual Actions"
+    },
+    {
+      "fieldname": "sync_customers_btn",
+      "fieldtype": "Button",
+      "label": "Sync Customers from Stripe"
+    },
+    {
+      "fieldname": "sync_subscriptions_btn",
+      "fieldtype": "Button",
+      "label": "Sync Subscriptions from Stripe"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1
+    }
+  ]
+}

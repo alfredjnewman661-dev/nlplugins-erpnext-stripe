@@ -1,0 +1,53 @@
+{
+  "name": "Stripe Sync Log",
+  "doctype": "DocType",
+  "module": "Stripe Subscription Sync",
+  "issingle": 0,
+  "istable": 0,
+  "custom": 0,
+  "editable_grid": 0,
+  "quick_entry": 0,
+  "track_changes": 0,
+  "engine": "InnoDB",
+  "naming_rule": "Expression",
+  "autoname": "SYNC-LOG-.#####",
+  "fields": [
+    {
+      "fieldname": "category",
+      "fieldtype": "Select",
+      "label": "Category",
+      "options": "\nCustomer\nSubscription\nInvoice\nWebhook",
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "reqd": 1
+    },
+    {
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "label": "Status",
+      "options": "\nSuccess\nFailed\nWarning\nInfo\nIgnored",
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "reqd": 1
+    },
+    {
+      "fieldname": "column_break_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "message",
+      "fieldtype": "Small Text",
+      "label": "Message",
+      "in_list_view": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "delete": 1
+    }
+  ],
+  "sort_field": "creation",
+  "sort_order": "DESC"
+}

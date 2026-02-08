@@ -1,0 +1,2 @@
+# Patches for Stripe Subscription Sync
+# Format: app_name.patches.patch_module_name
