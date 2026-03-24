@@ -1,3 +1,9 @@
+> **💰 [$49 — Buy Now](https://nlplugins.lemonsqueezy.com/checkout/buy/867d9c33-a20a-401d-b3f0-c85f8174d3f3)** | **[Learn More](https://nlplugins.com/plugins/stripe-subscription-sync.html)** | **[All NL Plugins](https://nlplugins.com)**
+> 
+> One-time purchase · Source code included · 14-day money-back guarantee · [Terms](https://nlplugins.com/terms.html)
+
+---
+
 # Stripe Subscription Sync for ERPNext
 
 > Bidirectional sync between Stripe Billing and ERPNext. Auto-create invoices, sync customers, track subscriptions.
